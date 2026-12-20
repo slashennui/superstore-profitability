@@ -1,39 +1,53 @@
 # When does a sale lose money?
 
-**[Read the interactive lesson](https://slashennui.github.io/superstore-profitability/)** | [Try the cutoff exercise](https://slashennui.github.io/superstore-profitability/#lab) | [Open the Jupyter notebook](Superstore.ipynb)
+**[Read the interactive lesson](https://slashennui.github.io/superstore-profitability/)** · [Open the Python notebook](Superstore.ipynb) · [See the advanced checks](https://slashennui.github.io/superstore-profitability/#deeper)
 
-A customer buys two binders and five phones. The store loses **&#36;12.22** on the binders and earns **&#36;13.57** on the phones. Should a warning about the binders stop the whole order?
+A customer buys two binders and five phones. The store loses **&#36;12.22** on the binders and earns **&#36;13.57** on the phones. Should a warning about one item stop the whole order?
 
-This teaching project starts with that receipt and follows 9,994 order lines through an analysis of discounts, profit and decision trees.
+Follow that receipt through 9,994 lines of Superstore sales. The lesson starts with profit margins and discounts, then builds a decision tree that flags potential losses. Open the Python beside each result or follow the story without running any code.
 
-In section 4, lower the warning cutoff from 50% to 25%. How many more losses does the tree catch, and how many extra reviews does that create? You can also download [index.html](index.html) and open it in a browser to use the lesson offline.
+## Three questions to try in class
 
-## Three findings to discuss
+1. **[Which sales would you check?](https://slashennui.github.io/superstore-profitability/#lab)** Move the warning cutoff from 50% to 25%. How many more losses did the tree find, and how many false alarms did it add?
+2. **[Would the extra reviews pay for themselves?](https://slashennui.github.io/superstore-profitability/#cost)** Set a cost per review. See how much of the flagged loss a reviewer would have to prevent to cover the extra work.
+3. **[Can a model catch more losses and still miss more money?](https://slashennui.github.io/superstore-profitability/#lesson-reversal)** See how one profitable sale of 12 credit card readers shaped the prediction for 13 tables.
 
-| Question | What happened in this sample |
-| --- | --- |
-| Can an order earn money despite a losing item? | 296 profitable orders included a loss-making line. |
-| Should the store cut discounts on Binders? | All 613 lines at 70% or 80% off lost money. Each location had just one Binder discount level, so the data cannot separate discount effects from differences between locations. |
-| How useful was the tree? | In 2017 it caught 483 of 620 losses and raised 33 false alarms. Compared with a discount-only rule, it caught 39 more losses with 61 more reviews overall. |
+## What the data showed
 
-The model learns from earlier years and checks its predictions on later ones. The cutoff exercise uses 2015 and 2016. The 2017 results are a historical check because that year had already been explored. A revised model would need a fresh evaluation on newer orders.
+**296 profitable orders contained a losing line.** Across all four years, the file contains 5,009 orders. Checking a line and judging the entire receipt answer different questions.
 
-## Data source and use
+**All 613 Binder lines at 70% or 80% off lost money.** Each location had just one observed Binder discount, so the sample cannot separate the effect of the discount from differences between places.
 
-[Superstore Dataset, version 1](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final) was shared on Kaggle by **Vivek Chowdhury** (`vivek468`). The uploader credits [Tableau’s Superstore sample](https://community.tableau.com/s/question/0D54T00000CWeX8SAL/sample-superstore-sales-excelxls). Kaggle lists the licence as “Other (specified in description)”. The uploader specifies “For educational purposes only.”
+**The tree found more losing lines than a simple discount rule in all three years.** The dollar comparison changed from year to year.
 
-This educational repository links to the dataset on Kaggle. The original CSV contains 9,994 rows and 21 columns, covering US orders from 2014 to 2017. The saved results use all rows and omit customer names and customer IDs from the displays.
+| Year checked | Extra line reviews | Extra losing lines found | Change in loss dollars flagged |
+|---|---:|---:|---:|
+| 2015 | 41 | 27 | −&#36;206.56 |
+| 2016 | 40 | 25 | +&#36;1,178.27 |
+| 2017 | 61 | 39 | +&#36;1,734.16 |
 
-## Run the analysis
+In 2017 the tree caught 483 of 620 losses and raised 33 false alarms. It flagged 92.5% of all line loss dollars, compared with 89.3% for the discount rule. Reviewing each flagged order once instead would bring 18 more net-loss orders to a reviewer for 31 more order reviews. Actual savings depend on what a reviewer can change and how much the work costs.
 
-1. Download version 1 from the Kaggle link above. Extract `Sample - Superstore.csv` into the same folder as `Superstore.ipynb`.
-2. In that folder, install the dependencies and start JupyterLab in a Python environment.
+Each model learns only from earlier years. The cutoff exercise uses 2015 and 2016. Because the original exploration included 2017, it remains a historical check. Testing any revised rule independently would require newer sales.
+
+## Run the notebook
+
+1. Download [Superstore Dataset, version 1, from Kaggle](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final). Extract `Sample - Superstore.csv` into the same folder as [Superstore.ipynb](Superstore.ipynb) and [requirements.txt](requirements.txt).
+2. In that folder, run these commands in a Python environment.
 
    ```shell
    python -m pip install -r requirements.txt
    python -m jupyterlab
    ```
 
-3. Open `Superstore.ipynb`, select the same environment and choose **Restart Kernel and Run All Cells**. The first receipt should show a total profit of **&#36;1.35**.
+3. Open `Superstore.ipynb`, choose the same environment and select **Restart Kernel and Run All Cells**. The first receipt should show **&#36;1.35** in profit. The 2017 comparison should show **516** tree warnings.
 
-The saved run used Python 3.14.7, pandas 3.1.2, Matplotlib 3.11.2 and scikit-learn 1.10.0. The tree uses a random seed of 42. The HTML contains the saved analysis and five precomputed cutoff comparisons. Running the notebook updates its own outputs only.
+The saved run used Python 3.14.7, pandas 3.1.2, Matplotlib 3.11.2 and scikit-learn 1.10.0. The tree uses seed 42 unless an experiment varies it. The loader reads Windows-1252 and checks the Kaggle filename first. It also recognises `superstore.csv` and a local 15-column copy called `superstore_teaching.csv`. You only need the original Kaggle file.
+
+To teach offline, download [index.html](index.html) and open it in a browser. It includes the saved charts, code and exercises. Rerunning the notebook updates its own outputs only.
+
+## Data source and use
+
+Vivek Chowdhury (`vivek468`) shared the dataset on Kaggle and credits [Tableau’s Superstore sample](https://community.tableau.com/s/question/0D54T00000CWeX8SAL/sample-superstore-sales-excelxls). Kaggle lists the licence as “Other (specified in description)”. The uploader specifies “For educational purposes only.”
+
+This educational repository links to Kaggle and includes no CSV. The analysis uses all 9,994 original lines from 2014–2017 and omits customer names and customer IDs from displays.
