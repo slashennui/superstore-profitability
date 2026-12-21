@@ -1,8 +1,15 @@
 # When does a sale lose money?
 
-**[Interactive lesson](https://slashennui.github.io/superstore-profitability/)** · **[All 36 original Python steps and outputs](https://slashennui.github.io/superstore-profitability/#process)** · [Jupyter notebook](Superstore.ipynb) · [Python script](original_analysis.py)
+**[Open the interactive project](https://slashennui.github.io/superstore-profitability/)** · [Jupyter notebook](Superstore.ipynb) · [Python script](original_analysis.py)
 
 A customer buys two binders and five phones. The store loses **&#36;12.22** on the binders and earns **&#36;13.57** on the phones. Should a warning about one item stop the whole order?
+
+## Choose where to start
+
+- **[Start the guided lesson](https://slashennui.github.io/superstore-profitability/#origins)** if you’re new to data analysis. Follow one receipt through seven parts. Open the Python behind any calculation or choose **Show all lesson code**.
+- **[Follow the original Python](https://slashennui.github.io/superstore-profitability/#process)** to see how the investigation unfolded. All 36 steps include the code and explanation, with saved outputs wherever the code produced them.
+
+Each lesson part links to related Python steps. You can return from a step to the lesson without closing the code you opened. The [notebook](Superstore.ipynb) includes both versions, with the original analysis first.
 
 ## How the research question emerged
 
