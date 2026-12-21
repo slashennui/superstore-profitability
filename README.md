@@ -4,13 +4,18 @@
 
 A customer buys two binders and five phones. The store loses **&#36;12.22** on the binders and earns **&#36;13.57** on the phones. Should a warning about one item stop the whole order?
 
-Follow that receipt through 9,994 lines of Superstore sales. The lesson starts with profit margins and discounts, then builds a decision tree that flags potential losses. Open the Python beside each result or follow the story without running any code.
+## How the research question emerged
 
-## Three questions to try in class
+I started by comparing sales, profit and discounts across product groups. When I saw negative values in the profit plot, I counted the losses. The store was profitable overall, yet 18.7% of receipt lines lost money.
+
+Binders brought that puzzle into focus. The group made money overall, but every line discounted by 70% or 80% lost money. **Could information available at checkout flag a likely loss before we knew the profit?** And when one item lost money, what happened to the rest of the order?
+
+## Four questions to try in class
 
 1. **[Which sales would you check?](https://slashennui.github.io/superstore-profitability/#lab)** Move the warning cutoff from 50% to 25%. How many more losses did the tree find, and how many false alarms did it add?
-2. **[Would the extra reviews pay for themselves?](https://slashennui.github.io/superstore-profitability/#cost)** Set a cost per review. See how much of the flagged loss a reviewer would have to prevent to cover the extra work.
-3. **[Can a model catch more losses and still miss more money?](https://slashennui.github.io/superstore-profitability/#lesson-reversal)** See how one profitable sale of 12 credit card readers shaped the prediction for 13 tables.
+2. **[How does a decision tree choose?](https://slashennui.github.io/superstore-profitability/#tree)** Follow four actual sales through the tree and see why a profitable pair of organisers triggered a warning.
+3. **[Would the extra reviews pay for themselves?](https://slashennui.github.io/superstore-profitability/#cost)** Set a cost per review. See how much of the flagged loss a reviewer would have to prevent to cover the extra work.
+4. **[Can a model catch more losses and still miss more money?](https://slashennui.github.io/superstore-profitability/#lesson-reversal)** See how one profitable sale of 12 credit card readers shaped the prediction for 13 tables.
 
 ## What the data showed
 
