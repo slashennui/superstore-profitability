@@ -1,6 +1,6 @@
 # When does a sale lose money?
 
-**[Read the interactive lesson](https://slashennui.github.io/superstore-profitability/)** · [Open the Python notebook](Superstore.ipynb) · [See the advanced checks](https://slashennui.github.io/superstore-profitability/#deeper)
+**[Interactive lesson](https://slashennui.github.io/superstore-profitability/)** · **[All 36 original Python steps and outputs](https://slashennui.github.io/superstore-profitability/#process)** · [Jupyter notebook](Superstore.ipynb) · [Python script](original_analysis.py)
 
 A customer buys two binders and five phones. The store loses **&#36;12.22** on the binders and earns **&#36;13.57** on the phones. Should a warning about one item stop the whole order?
 
@@ -9,6 +9,24 @@ A customer buys two binders and five phones. The store loses **&#36;12.22** on t
 I started by comparing sales, profit and discounts across product groups. When I saw negative values in the profit plot, I counted the losses. The store was profitable overall, yet 18.7% of receipt lines lost money.
 
 Binders brought that puzzle into focus. The group made money overall, but every line discounted by 70% or 80% lost money. **Could information available at checkout flag a likely loss before we knew the profit?** And when one item lost money, what happened to the rest of the order?
+
+## Follow the original analysis
+
+The [36-step walkthrough](https://slashennui.github.io/superstore-profitability/#process) includes every Python step from the first notebook, all 24 original charts and the intermediate results. Open any step to see its purpose, code, output and what it prompted me to check next. Choose **Expand all 36 steps** to read straight through.
+
+| Steps | What I checked |
+|---|---|
+| [01–05](https://slashennui.github.io/superstore-profitability/#step-01) | Load the CSV, inspect the first rows, check missing values, duplicates and dates |
+| [06–11](https://slashennui.github.io/superstore-profitability/#step-06) | Compare the full and zoomed plots, count losses and calculate margins |
+| [12–17](https://slashennui.github.io/superstore-profitability/#step-12) | Compare discounts and product groups, including sample sizes and loss dollars |
+| [18–22](https://slashennui.github.io/superstore-profitability/#step-18) | Follow the same ten Binder products, then check all Binders and Tables |
+| [23–26](https://slashennui.github.io/superstore-profitability/#step-23) | Fit the first tree, compare it with the majority baseline and read the confusion matrices |
+| [27–33](https://slashennui.github.io/superstore-profitability/#step-27) | Investigate missed losses and false alarms, then follow row 44 through the tree |
+| [34–36](https://slashennui.github.io/superstore-profitability/#step-34) | Check earlier years and compare five cutoffs |
+
+I inspected 2017 before going back to check 2015 and 2016. The walkthrough preserves that order. Step 2 accepts the Kaggle filename and shows only sales fields in the public preview. The other 35 Python cells retain their original code.
+
+The [teaching version](https://slashennui.github.io/superstore-profitability/#first) starts again with the worked receipt. It adds whole-order comparisons, a discount-only rule, the cost of reviews and checks on small training groups. It presents earlier-year practice before the 2017 results.
 
 ## Four questions to try in class
 
@@ -45,7 +63,9 @@ Each model learns only from earlier years. The cutoff exercise uses 2015 and 201
    python -m jupyterlab
    ```
 
-3. Open `Superstore.ipynb`, choose the same environment and select **Restart Kernel and Run All Cells**. The first receipt should show **&#36;1.35** in profit. The 2017 comparison should show **516** tree warnings.
+3. Open `Superstore.ipynb`, choose the same environment and select **Restart Kernel and Run All Cells**. The first preview should show **9,994 rows and 21 columns** for the Kaggle file. The worked receipt in the teaching section should show **&#36;1.35** in profit. The 2017 comparison should show **516** tree warnings.
+
+To run just the original sequence, open [original_analysis.py](original_analysis.py) in a Python editor that recognises `# %%` cell markers, or run `python original_analysis.py` from the folder containing the CSV. The interactive page and the single notebook both include the saved outputs.
 
 The saved run used Python 3.14.7, pandas 3.1.2, Matplotlib 3.11.2 and scikit-learn 1.10.0. The tree uses seed 42 unless an experiment varies it. The loader reads Windows-1252 and checks the Kaggle filename first. It also recognises `superstore.csv` and a local 15-column copy called `superstore_teaching.csv`. You only need the original Kaggle file.
 
