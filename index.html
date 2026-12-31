@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <script>document.documentElement.dataset.path=/^#(process|step-\d\d)$/.test(location.hash)?'python':'lesson';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Which sales should staff review at checkout? Compare a decision tree and a discount rule on 5,009 orders, change the review budget and follow the Python.">
+<meta name="description" content="Two binders lost money, but the order earned $1.35. Explore 5,009 Superstore orders and test which sales to review in this interactive Python lesson.">
 <meta property="og:title" content="When does a sale lose money?">
-<meta property="og:description" content="With 331 checks, which method flags more loss dollars? Compare checkout warnings on receipt lines and whole orders in this interactive Python case study.">
+<meta property="og:description" content="Could a correct prediction lead to a bad decision? Start with one receipt, then compare two ways to flag risky sales across the Superstore data.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://slashennui.github.io/superstore-profitability/">
 <title>When does a sale lose money? · Superstore</title>
@@ -611,13 +611,34 @@ html:not([data-path]) :is(#code-toggle,#open-steps,.copy-cell){display:none}
 @media print{
  #routes,.path-aside,.step-nav,.step-context,.match,.part-links,.first-link{display:none!important}
 }
-.hero{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:48px;padding:40px 0 43px}
-.hero h1{font-size:clamp(49px,5.45vw,67px);margin:11px 0 18px}
-.hero p{font-size:17.5px;line-height:1.47;margin:13px 0}
+.hero{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:48px;padding:34px 0 38px}
+.hero h1{font-size:clamp(49px,5.15vw,64px);margin:8px 0 14px}
+.hero p{font-size:17px;line-height:1.46;margin:10px 0}
 .hero .ov-deck{font-size:19px;color:#203d4c}
 .ov-reason a strong{color:var(--green)}
-.hero .ov-answer{border-left:3px solid var(--green);padding-left:15px;color:var(--navy)}
-.hero #routes{margin-top:22px;gap:11px}
+.hero .sale-question{font:710 21px/1.29 "Segoe UI",system-ui,sans-serif;letter-spacing:-.5px;margin:0;text-wrap:balance}
+.hero .sale-choice{margin:6px 0 10px}
+.sale-ticket{margin:21px 0 23px;background:var(--tan);padding:12px 19px 5px;position:relative;color:var(--navy);font-size:17px;line-height:1.4;font-variant-numeric:tabular-nums}
+.sale-ticket:before,.sale-ticket:after{position:absolute;content:"";left:0;right:0;top:-5px;height:6px;background:linear-gradient(135deg,transparent 50%,var(--tan) 51%) 0 0/10px 10px,linear-gradient(-135deg,transparent 50%,var(--tan) 51%) 0 0/10px 10px}
+.sale-ticket:after{top:auto;bottom:-5px;transform:rotate(180deg)}
+.sale-head,.sale-item,.sale-sum summary{display:flex;align-items:center;gap:9px}
+.sale-head{font:600 12px/1.5 var(--mono);letter-spacing:1px;color:#49616e;text-transform:uppercase;justify-content:space-between;margin-bottom:6px}
+.sale-item{padding:2px 0}
+.sale-item small{color:var(--dim);font-size:14px;padding-left:10px;border-left:1px solid #bcc9c8;line-height:1.1}
+.sale-item svg{width:20px;height:20px;stroke:#405969;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.sale-ticket strong{margin-left:auto;color:var(--green);font:700 18px/1.4 var(--mono);letter-spacing:-.5px}
+.sale-ticket strong.negative{color:var(--warm)}
+.sale-sum{margin:7px 0 0;border-top:1px dashed #9faeaa}
+.sale-sum summary{font:inherit;min-height:44px;padding:5px 0;color:var(--navy);border-radius:0}
+.sale-sum summary:before{display:none}
+.sale-sum summary:hover{background:#ebece2}
+.sale-sum summary span{font:inherit;background:none;color:inherit;padding:0;letter-spacing:0}
+.sale-sum summary .sale-how{font:600 13px/1.3 "Segoe UI",system-ui,sans-serif;color:var(--green);text-decoration:underline;text-underline-offset:.2em}
+.sale-sum:not([open]) .sale-how span+span,.sale-sum[open] .sale-how span:first-child{display:none}
+.sale-sum summary strong{font-size:21px}
+.sale-sum>div{font:15px/1.5 "Segoe UI",system-ui,sans-serif;padding:1px 0 11px;color:#35515e}
+.sale-sum>div b{white-space:nowrap}
+.hero #routes{margin-top:18px;gap:11px}
 .hero #routes a{font-size:15px;padding:12px 13px}
 .hero #routes small{font-size:13px}
 #overview{min-width:0;margin:0;padding:23px 24px 19px;background:#f5f9f7;border:1px solid #cfdfd9;border-radius:12px;color:var(--navy);font-variant-numeric:tabular-nums}
@@ -626,7 +647,10 @@ html:not([data-path]) :is(#code-toggle,#open-steps,.copy-cell){display:none}
 .ov-tabs{background:white;padding:3px;border:1px solid #bdd1cb;border-radius:7px;gap:1px}
 .ov-tabs button{font-size:13.5px;line-height:1.45;font-weight:600;border:0;border-radius:4px;padding:5px 12px}
 .ov-tabs button[aria-pressed=true]{background:var(--green);color:white}
-#coverage-title{font-size:21px;font-weight:650;color:var(--navy);letter-spacing:-.55px;line-height:1.24;margin:12px 0 14px}
+#review-question{font-size:24px;font-weight:700;color:var(--navy);letter-spacing:-.7px;line-height:1.22;margin:0}
+.hero .ov-explain{font-size:16px;line-height:1.47;margin:10px 0 17px;color:#35515e}
+.ov-head{border-top:1px solid #cfdfd9;padding-top:14px}
+#coverage-title{font-size:18px;font-weight:650;color:var(--navy);letter-spacing:-.28px;line-height:1.3;margin:14px 0 10px}
 .ov-metrics{display:grid;grid-template-columns:1fr 1fr;line-height:1.35;margin-bottom:13px}
 .ov-metrics>div+div{border-left:1px solid #c4d4ce;padding-left:18px}
 .ov-metrics span{font:600 14px/1.5 "Segoe UI",system-ui,sans-serif;display:block}
@@ -639,15 +663,16 @@ html:not([data-path]) :is(#code-toggle,#open-steps,.copy-cell){display:none}
 .ov-graphic{position:relative}
 #budget{position:relative;display:block;width:calc(100% - 40px);height:25px;margin:1px 0 0 31.5px;accent-color:var(--green);cursor:ew-resize}
 #budget:focus-visible{outline:3px solid #e79c38;outline-offset:3px;border-radius:4px}
-#overview:not(.ready) .ov-graphic,#overview:not(.ready) .ov-tabs,#overview:not(.ready) #budget-scale{display:none}
+#overview:not(.ready) .ov-graphic,#overview:not(.ready) .ov-tabs,#overview:not(.ready) #budget-scale,#overview:not(.ready) .ov-explain span{display:none}
 .ov-budget{margin:3px 0 9px;line-height:1.45;flex-wrap:wrap}
 .ov-budget label{font-size:14px;font-weight:600}
 #budget-pct{color:var(--green);font-weight:750}
 #budget-count{margin-left:7px;color:#49616e;font-size:13.5px;font-weight:400}
 #budget-scale{border:0;background:none;font-size:13px;text-decoration:underline;text-underline-offset:3px;line-height:1.4;padding:5px 2px}
 .ov-foot{border-top:1px solid #cfdfd9;padding-top:10px;line-height:1.45}
-#budget-takeaway{font-weight:600;font-size:15px}
-.ov-fine{margin-top:4px;font-size:13px;color:#43606e}
+#budget-takeaway{font-weight:650;font-size:16px}
+.ov-limit{font-size:14.5px;margin-top:6px;color:#35515e}
+.ov-fine{margin-top:9px;font-size:13px;color:#43606e}
 .ov-story{display:flow-root}
 .ov-story .slip{float:right;margin:14px 8px 21px 36px;width:39%;font-size:14px;padding:18px 19px}
 .ov-story .slip-sub{font-size:11.5px;letter-spacing:0}
@@ -658,15 +683,18 @@ html:not([data-path]) :is(#code-toggle,#open-steps,.copy-cell){display:none}
 @media(min-width:851px) and (max-width:1110px){
  .hero{gap:27px;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr)}
  .hero p,.hero .ov-deck{font-size:16.5px;line-height:1.45}
+ .hero .sale-question{font-size:20px}
+ .sale-ticket{padding-inline:14px}
  .hero #routes{grid-template-columns:1fr;max-width:none;gap:8px}
  .hero #routes a{padding:9px 14px}
  .hero #routes small{margin-top:1px}
  #overview{padding:19px 17px}
- .ov-story .slip{width:43%;margin-left:24px;padding-inline:14px}
+ .ov-story .slip{width:46%;margin-left:24px;padding-inline:14px}
  #budget-count{font-size:13px;margin-left:3px}
 }
 @media(max-width:850px){
  .hero{display:block;padding:28px 0}
+ .hero>div:first-child{max-width:620px;margin:auto}
  .hero h1 br{display:none}
  .hero h1 br:after{content:" "}
  .hero h1{font-size:clamp(38px,6.8vw,51px)}
@@ -677,7 +705,17 @@ html:not([data-path]) :is(#code-toggle,#open-steps,.copy-cell){display:none}
  #inside,#capacity{scroll-margin-top:75px}
 }
 @media(max-width:660px){
+ .hero{padding:22px 0}
  .hero h1 br{display:block}
+ .hero h1{margin:7px 0 11px;font-size:clamp(36px,10.7vw,52px)}
+ .hero .sale-question{font-size:19px}
+ .sale-ticket{margin:18px 0 21px;padding:10px 13px 3px;font-size:16px}
+ .sale-head{font-size:11px;letter-spacing:.6px}
+ .sale-item small{padding-left:8px;font-size:13px}
+ .sale-ticket strong{font-size:17px}
+ .sale-sum summary{gap:7px}
+ .sale-sum summary strong{font-size:19px}
+ .sale-sum summary .sale-how{font-size:12px}
  .hero .overline{letter-spacing:1px}
  .hero p,.hero .ov-deck{font-size:16px;line-height:1.48}
  .hero #routes{grid-template-columns:1fr;margin-top:17px;gap:8px}
@@ -685,7 +723,9 @@ html:not([data-path]) :is(#code-toggle,#open-steps,.copy-cell){display:none}
  .hero #routes small{font-size:12.7px;margin-top:1px}
  .ov-head .overline{letter-spacing:.7px;font-size:10.5px;max-width:145px}
  #overview{padding:16px 14px 14px}
- #coverage-title{font-size:19px;margin:12px 0}
+ #review-question{font-size:21px}
+ .hero .ov-explain{font-size:15px;margin:8px 0 14px}
+ #coverage-title{font-size:17px;margin:12px 0}
  .ov-tabs button{padding:6px 10px}
  .ov-metrics b{font-size:23px}
  .ov-metrics em{font-size:13px;margin-left:3px}
@@ -700,6 +740,10 @@ html:not([data-path]) :is(#code-toggle,#open-steps,.copy-cell){display:none}
  .ov-story .slip{float:none;order:5;margin:24px auto 18px;width:92%;font-size:14px;padding:15px 18px}
 }
 @media(max-width:365px){
+ .sale-item{gap:6px}
+ .sale-sum summary{display:grid;grid-template-columns:1fr auto;gap:2px}
+ .sale-sum summary strong{grid-area:1 / 2 / 3 / 3}
+ .sale-head{font-size:10px;letter-spacing:0}
  .ov-metrics em{display:block;margin:0}
  .hero .overline{letter-spacing:.55px}
  .ov-tabs button{padding:6px 8px}
@@ -719,7 +763,8 @@ html:not([data-path]) :is(#code-toggle,#open-steps,.copy-cell){display:none}
 }
 @media print{
  .hero{display:block}
- .ov-graphic input,#budget-scale,.hero #routes{display:none}
+ .sale-sum summary .sale-how{display:none}
+ .ov-graphic input,#budget-scale,.hero #routes,.ov-explain span{display:none}
  #overview{break-inside:avoid;max-width:500px}
 }
 </style>
@@ -735,23 +780,41 @@ html:not([data-path]) :is(#code-toggle,#open-steps,.copy-cell){display:none}
 <div>
 <div class="overline">9,994 receipt lines · 5,009 orders</div>
 <h1>When does a sale <br>lose money?</h1>
-<p class="ov-deck"><strong>Which sales deserve a second look at checkout?</strong> I compared a simple discount rule with a decision tree, a model that asks a series of yes or no questions.</p>
-<p class="ov-reason">Why check the whole receipt? <a href="#inside"><strong>19% of losing lines</strong></a> belonged to profitable orders. Rejecting the entire order could cost the store money.</p>
-<p class="ov-answer">If staff could check <strong>10% of receipt lines in 2017</strong>, the tree would flag about <strong>$2,506 more</strong> in losses on average than the discount rule. How much could staff actually prevent? The data can’t tell us.</p>
+<p class="ov-deck">One customer buys two binders and five phones. Did the store make money on this order?</p>
+<div class="sale-ticket" role="group" aria-label="One Superstore order, 2 February 2014">
+  <div class="sale-head"><span>One receipt · 2 Feb 2014</span><span>Profit or loss</span></div>
+  <div class="sale-item">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.1"/><path d="M5 7h3M5 10h3M6.5 17v.1"/><g transform="rotate(-10 17 12)"><rect x="14" y="3" width="7" height="18" rx="1.1"/><path d="M16 7h3M16 10h3M17.5 17v.1"/></g></svg>
+    <span>2 binders</span><small>70% off</small><strong class="negative">−$12.22</strong>
+  </div>
+  <div class="sale-item">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="2.4"/><path d="M10 5h4M11 19h2"/></svg>
+    <span>5 phones</span><small>20% off</small><strong>+$13.57</strong>
+  </div>
+  <details class="sale-sum">
+    <summary><b>Profit on this order</b><span class="sale-how"><span>Show</span><span>Hide</span> maths</span><strong>+$1.35</strong></summary>
+    <div>The two binders together lost $12.22. The five phones together earned $13.57. Subtract the loss from the profit and you get <b>$13.57 − $12.22 = $1.35</b> for this order.</div>
+  </details>
+</div>
+<h2 class="sale-question">Could a correct prediction lead to a bad decision?</h2>
+<p class="sale-choice">Imagine the checkout system warns that the store will lose money on the binders. It’s right. But if staff refuse the discount and the customer walks away, the store misses out on that $1.35 profit.</p>
+<p class="ov-reason">Of the 1,871 receipt lines that lost money, <a href="#inside"><strong>356&nbsp;(19%) were part of profitable orders</strong></a>.</p>
 <div class="hero-links" id="routes" role="group" aria-label="Choose how to explore the project">
 <a class="route-start" href="#origins"><strong>Start the guided lesson <span aria-hidden="true">→</span></strong><small>7 parts · No Python needed</small></a>
 <a class="route-python" href="#process"><strong>Follow the original Python <span aria-hidden="true">→</span></strong><small>36 steps · Code, results and charts</small></a>
 </div>
 </div>
-<figure id="overview" aria-labelledby="coverage-title">
+<figure id="overview" aria-labelledby="review-question">
+    <figcaption id="review-question">Which sales should staff check?</figcaption>
+    <p class="ov-explain">I compared a simple <strong>discount rule</strong> with a <strong>decision tree</strong> that also uses the product and sale amount. <span>Move the slider to set how many sales staff can check.</span></p>
     <div class="ov-head">
-        <span class="overline">2017 · Historical check</span>
+        <span class="overline">Try it · 2017 sales</span>
         <div class="ov-tabs" role="group" aria-label="What gets reviewed?">
-            <button type="button" data-unit="Lines" aria-pressed="true">Lines</button>
+            <button type="button" data-unit="Lines" aria-pressed="true">Receipt lines</button>
             <button type="button" data-unit="Orders" aria-pressed="false">Orders</button>
         </div>
     </div>
-    <figcaption id="coverage-title">Share of loss dollars flagged</figcaption>
+    <div id="coverage-title">Share of losses flagged (in dollars)</div>
     <div class="ov-metrics">
         <div class="ov-full"><span>Decision tree</span><b id="tree-share">69.6%</b> <em id="tree-cash">$37,478</em></div>
         <div class="ov-simple"><span>Discount rule</span><b id="rule-share">65.0%</b> <em id="rule-cash">$34,972</em></div>
@@ -765,8 +828,9 @@ html:not([data-path]) :is(#code-toggle,#open-steps,.copy-cell){display:none}
         <button id="budget-scale" type="button" aria-controls="budget-svg budget">Show 0–100%</button>
     </div>
     <div class="ov-foot">
-        <div aria-live="polite" aria-atomic="true" id="budget-takeaway">The tree flags about $2,506 more in losses on average.</div>
-        <div class="ov-fine">Averages assume a random draw among tied scores. <a href="#capacity">See the calculation</a></div>
+        <div aria-live="polite" aria-atomic="true" id="budget-takeaway">On average, the tree flags about $2,506 more in losses for the same 331 checks.</div>
+        <div class="ov-limit">A warning gives staff a chance to check a sale. The data can’t tell us how much money they could have saved.</div>
+        <div class="ov-fine">Figures assume random selection among tied scores. <a href="#capacity">See the calculation</a></div>
     </div>
 </figure>
 </div>
@@ -798,12 +862,12 @@ html:not([data-path]) :is(#code-toggle,#open-steps,.copy-cell){display:none}
 <div class="slip-line labels"><span>QTY</span><span>ITEM</span><span>PROFIT</span></div>
 <div class="slip-line"><span>2</span><span>Binders</span><strong class="negative">−$12.22</strong></div>
 <div class="slip-line"><span>5</span><span>Phones</span><strong>+$13.57</strong></div>
-<div class="slip-total"><span>Order profit</span><a href="#receipt-answer" aria-label="Reveal the order profit">Find out ↓</a></div>
+<div class="slip-total"><span>Order profit</span><a href="#receipt-answer" aria-label="Reveal the order profit">See total ↓</a></div>
 <div class="barcode" aria-hidden="true"></div>
 </div>
 <p>I started by comparing sales, profit and discounts across product groups. The <a class="related-step" data-from="origins" href="#step-07">profit chart</a> showed that the store lost money on some items. <strong>How common were those losses, and where did they occur?</strong></p>
 <p>The store made a profit overall, yet <strong><a class="related-step" data-from="origins" href="#step-09">18.7% of receipt lines lost money</a></strong>. Binders stood out. They earned money overall, but <a class="related-step" data-from="origins" href="#step-21">every Binder line sold at 70% or 80% off</a> lost money.</p>
-<p>That pattern made me wonder how early I could spot a loss. <strong>Could I use the product, discount and other details available at checkout to flag a risky sale?</strong> Take the receipt for two binders and five phones. The binders lost money. <strong>Did the whole order lose money?</strong></p>
+<p>That pattern made me wonder how early I could spot a loss. <strong>Could I use the product, discount and other details available at checkout to flag a risky sale?</strong> The receipt raised a second question. <strong>When an item loses money, how often does the whole order still make a profit?</strong></p>
 </div><div id="teaching"><p>I chose the receipt after exploring the data. For teaching, I show the earlier-year checks before the 2017 results. In the <a href="#process">original analysis</a>, I explored 2017 first.</p></div><div class="begin-note"><b>New to data analysis?</b> Follow the seven parts in order. You can read the results first and open the Python whenever you want to check a calculation.</div><a class="first-link" href="#first">01 &nbsp; Start with the receipt →</a></div>
 <details id="process" class="process">
     <summary><span class="process-heading"><b>Follow the original Python analysis</b><small>36 steps · 24 charts · Code, results and explanations</small></span></summary>
@@ -4636,7 +4700,7 @@ weighted avg       0.95      0.95      0.95      3312</pre><figure class="source
 </tr>
 </tbody>
 </table><table class="smalltable"><thead><tr><th>Sub-Category</th><th>Binders</th><th>Phones</th></tr></thead><tbody><tr><th>Order ID</th><td>CA-2014-123400</td><td>CA-2014-123400</td></tr><tr><th>Quantity</th><td>2</td><td>5</td></tr><tr><th>Discount</th><td>0.7</td><td>0.2</td></tr><tr><th>Sales</th><td>18.34</td><td>180.96</td></tr><tr><th>Profit</th><td class="negative">-12.22</td><td>13.57</td></tr></tbody></table></div><div class="readout" id="receipt-answer"><div>Whole order profit: $1.35</div></div>
-<p><strong>One order, two lines, seven units.</strong> The store earned <strong>$1.35</strong> overall. On the first line, <code>0.70</code> means a 70% discount. Throughout this project, a loss means <code>Profit &lt; 0</code>. A line that breaks even counts as <em>no loss</em>.</p>
+<p><strong>One order, two lines, seven units.</strong> The store made <strong>$1.35</strong> on this customer’s order. On the first line, <code>0.70</code> means a 70% discount. Throughout this project, a loss means <code>Profit &lt; 0</code>. A line that breaks even counts as <em>no loss</em>.</p>
 <h3>Can we trust the rows?</h3>
 <p>The dates use the US month/day/year format. Converting them to dates lets us check the sequence of events and group orders by year. A unique row number can hide duplicates, so we compare the other fields too.</p>
 
@@ -7655,12 +7719,12 @@ buttons.forEach(b => b.addEventListener('click', () => {
     plot.setAttribute('aria-label','2017. Horizontal axis, percentage of '+unit.toLowerCase()+' reviewed from 0% to '+limit+'%. Vertical axis, percentage of '+(unit==='Lines'?'line':'net order')+' loss dollars flagged. At '+value(k)+', decision tree '+pct(stats[0][2]/loss)+', discount rule '+pct(stats[1][2]/loss)+'.');
     const delta=stats[0][2]-stats[1][2];
     let insight=Math.abs(delta)<.5?'Both methods flag the same amount.':
-       'The tree flags about '+amount(Math.abs(delta))+(delta>0?' more':' less')+' in losses on average.';
+       'On average, the tree flags about '+amount(Math.abs(delta))+(delta>0?' more':' less')+' in losses for the same '+number(k)+' checks.';
     if (k===0) insight='With no reviews, all recorded losses go unflagged.';
     if (k===n) insight='Checking every '+(unit==='Lines'?'line':'order')+' flags all '+amount(loss)+' in recorded losses.';
     if (unit==='Orders' && k>0 && k<n) insight+=' About '+number(stats[0][3])+' of the orders it picks earned a profit.';
     byId('budget-takeaway').textContent=insight;
-    byId('coverage-title').textContent=unit==='Lines'?'Share of loss dollars flagged':'Share of net order losses flagged';
+    byId('coverage-title').textContent=unit==='Lines'?'Share of losses flagged (in dollars)':'Share of net order losses flagged (in dollars)';
     scale.textContent=limit===25?'Show 0–100%':budget>25?'Reset to 10%':'Zoom to 25%';
     scale.setAttribute('aria-label',limit===25?'Show the full range of review budgets':budget>25?'Reset to 10% and show budgets up to 25%':'Zoom to review budgets up to 25%');
   }
