@@ -2,6 +2,16 @@
 
 **[Open the interactive project](https://slashennui.github.io/superstore-profitability/)** · [Jupyter notebook](Superstore.ipynb) · [Python script](original_analysis.py)
 
+**Which sales deserve a second look at checkout?** I compared a simple discount rule with a decision tree using 9,994 receipt lines from 5,009 Superstore orders. Staff have limited time, and rejecting a sale can cost the store money. **356 of 1,871 losing lines (19.0%) were on orders that earned a profit overall.**
+
+**What I found.** Give each method the same 331 reviews, about 10% of the lines in 2017. With ties settled at random, the tree would flag an average of **&#36;37,478** in recorded losses, versus **&#36;34,972** for the discount rule. That’s about **&#36;2,506 more** for the same number of checks. At 14% the gap narrows to about **&#36;105**. The records cannot tell us how much a review would prevent.
+
+**What I’d test.** Have someone check the whole receipt before acting on a warning. Count staff time and measure profit per checkout attempt, including zero sales when customers walk away.
+
+[**Explore the interactive chart**](https://slashennui.github.io/superstore-profitability/#overview) · [How the comparison works](https://slashennui.github.io/superstore-profitability/#capacity) · [What could be at risk if a customer walks away?](https://slashennui.github.io/superstore-profitability/#stakes)
+
+### One receipt to keep in mind
+
 A customer buys two binders and five phones. The store loses **&#36;12.22** on the binders and earns **&#36;13.57** on the phones. Should a warning about one item stop the whole order?
 
 ## Choose where to start
@@ -55,6 +65,8 @@ The [teaching version](https://slashennui.github.io/superstore-profitability/#fi
 | 2015 | 41 | 27 | −&#36;206.56 |
 | 2016 | 40 | 25 | +&#36;1,178.27 |
 | 2017 | 61 | 39 | +&#36;1,734.16 |
+
+The comparison above uses a fixed score cutoff, so review counts differ. The opening chart instead gives each method the same number of reviews. It ranks all 2017 cases at once and averages over tied scores. A checkout team would need to set a daily limit and test it on later orders.
 
 In 2017 the tree caught 483 of 620 losses and raised 33 false alarms. It flagged 92.5% of all line loss dollars, compared with 89.3% for the discount rule. Reviewing each flagged order once instead would bring 18 more net-loss orders to a reviewer for 31 more order reviews. Actual savings depend on what a reviewer can change and how much the work costs.
 
